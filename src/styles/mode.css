@@ -481,23 +481,18 @@ html[data-mode="curious"] ::selection {
 }
 
 html[data-mode="curious"] .hero-image-frame {
-    border: none !important;
     border-radius: 0 !important;
-    padding: 0 !important;
     background: transparent !important;
     box-shadow: none !important;
-    width: 480px !important;
     position: relative;
 }
 
 html[data-mode="curious"] .hero-portrait-img {
-    transform: scale(1.1);
     filter: drop-shadow(0 8px 24px rgba(26, 21, 16, 0.1))
             drop-shadow(0 2px 4px rgba(26, 21, 16, 0.06));
 }
 
 html[data-mode="curious"] .hero-image-frame:hover .hero-portrait-img {
-    transform: scale(1.15);
 }
 
 html[data-mode="curious"] .hero-image-frame::before,
@@ -589,7 +584,6 @@ html[data-mode="curious"] .skills-aurora::after {
 /* ===== Curious mode mobile fixes ===== */
 @media (max-width: 1024px) {
     html[data-mode="curious"] .hero-image-frame {
-        width: 320px !important;
     }
 
     html[data-mode="curious"] .about-image-frame {
@@ -600,7 +594,6 @@ html[data-mode="curious"] .skills-aurora::after {
 
 @media (max-width: 768px) {
     html[data-mode="curious"] .hero-image-frame {
-        width: 240px !important;
     }
 
     html[data-mode="curious"] .about-image-frame {
@@ -632,7 +625,6 @@ html[data-mode="curious"] .skills-aurora::after {
 
 @media (max-width: 375px) {
     html[data-mode="curious"] .hero-image-frame {
-        width: 150px !important;
     }
 
     html[data-mode="curious"] .about-image-frame {
@@ -640,3 +632,7 @@ html[data-mode="curious"] .skills-aurora::after {
         height: 230px !important;
     }
 }
+
+::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: mode-reveal 650ms ease-in-out both; mix-blend-mode: normal; }
+@keyframes mode-reveal { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }

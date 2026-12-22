@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
 
 const MODE_KEY = 'mode'
 
@@ -16,12 +17,11 @@ export default function useMode() {
   }, [mode])
 
   const toggleMode = useCallback(() => {
-    setMode((prev) => {
-      const next = prev === 'engineering' ? 'curious' : 'engineering'
-      localStorage.setItem(MODE_KEY, next)
-      return next
-    })
-  }, [])
+    const next = mode === 'engineering' ? 'curious' : 'engineering'
+    const apply = () => { document.documentElement.setAttribute('data-mode', next); localStorage.setItem(MODE_KEY, next); flushSync(() => setMode(next)) }
+    if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(apply)
+      else apply()
+  }, [mode])
 
   return { mode, toggleMode }
 }
