@@ -48,7 +48,7 @@ export default function Contact() {
     setStatus({ text: '', color: '' })
 
     try {
-      const response = await fetch('https://formsubmit.co/ajax/venkatasaarathy@gmail.com', {
+      const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
