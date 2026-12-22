@@ -488,6 +488,7 @@ html[data-mode="curious"] .hero-image-frame {
 }
 
 html[data-mode="curious"] .hero-portrait-img {
+    scale: 1.15;
     filter: drop-shadow(0 8px 24px rgba(26, 21, 16, 0.1))
             drop-shadow(0 2px 4px rgba(26, 21, 16, 0.06));
 }
